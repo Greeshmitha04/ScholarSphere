@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarSphere | Digital Knowledge Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>ScholarSphere</h1>
+    <p>Digital Knowledge Platform</p>
+</header>
+
+<!-- SIGNUP AND LOGIN PAGE -->
+<section id="login" class="auth-container">
+
+    <!-- SIGN IN -->
+    <div id="signinPanel" class="auth-card">
+        <h2>Sign In</h2>
+        <p>Welcome back to ScholarSphere.</p>
+
+        <form id="signinForm">
+            <label for="email">Email</label>
+            <input id="email" type="email"
+                   placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Sign In</button>
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="#" id="openSignup">Create account</a>
+        </p>
+        <p id="loginMessage" role="status"></p>
+    </div>
+
+    <!-- SIGN UP -->
+    <div id="signupPanel" class="auth-card" hidden>
+        <h2>Create Account</h2>
+        <p>Join ScholarSphere to access digital resources.</p>
+
+        <form id="signupForm">
+            <label for="newName">Full Name</label>
+            <input id="newName" type="text"
+                   placeholder="Enter your full name" required>
+
+            <label for="newEmail">Email</label>
+            <input id="newEmail" type="email"
+                   placeholder="Enter your email" required>
+
+            <label for="newPassword">Password</label>
+            <input id="newPassword" type="password"
+                   minlength="8" placeholder="Minimum 8 characters" required>
+
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p>
+            Already registered?
+            <a href="#" id="openSignin">Sign in</a>
+        </p>
+        <p id="signupMessage" role="status"></p>
+    </div>
+</section>
+
+<!-- APPLICATION DASHBOARD: SHOWN AFTER LOGIN -->
+<main id="app" hidden>
+
+    <section class="welcome">
+        <div>
+            <h2 id="hello">Welcome</h2>
+            <p>Role: <strong id="roleBadge"></strong></p>
+        </div>
+        <button id="logoutBtn" type="button">Logout</button>
+    </section>
+
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+        <button data-page="dashboard">Dashboard</button>
+        <button data-page="catalog">Resources</button>
+        <button data-page="requests">Access Requests</button>
+        <button id="manageBtn" data-page="manage" hidden>
+            Manage Resources
+        </button>
+        <button id="adminBtn" data-page="managers" hidden>
+            Add Manager
+        </button>
+        <button id="usersBtn" data-page="users" hidden>
+            Manage Users
+        </button>
+    </nav>
+
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboard" class="page">
+        <h2>Dashboard</h2>
+        <p>Welcome to your ScholarSphere dashboard.</p>
+
+        <div class="stats">
+            <article class="stat-card">
+                <h3 id="resourceCount">0</h3>
+                <p>Digital Resources</p>
+            </article>
+
+            <article class="stat-card">
+                <h3 id="requestCount">0</h3>
+                <p>Access Requests</p>
+            </article>
+        </div>
+
+        <h3>About ScholarSphere</h3>
+        <p>
+            Explore digital books, academic journals, research papers,
+            and other educational resources.
+        </p>
+    </section>
+
+    <!-- RESOURCE CATALOG PAGE -->
+    <section id="catalog" class="page" hidden>
+        <h2>Digital Resources</h2>
+
+        <label for="search">Search resources</label>
+        <input id="search" type="search"
+               placeholder="Search by title or type">
+
+        <div id="books" class="grid"></div>
+        <p id="booksMessage" role="status"></p>
+    </section>
+
+    <!-- ACCESS REQUESTS PAGE -->
+    <section id="requests" class="page" hidden>
+        <h2>Access Requests</h2>
+
+        <form id="requestForm">
+            <label for="requestTitle">Resource Title</label>
+            <input id="requestTitle" type="text"
+                   placeholder="Enter resource title" required>
+
+            <label for="requestReason">Reason for Request</label>
+            <textarea id="requestReason"
+                      placeholder="Why do you need this resource?"></textarea>
+
+            <button type="submit">Submit Request</button>
+        </form>
+
+        <h3>Request History</h3>
+        <div id="requestList"></div>
+    </section>
+
+    <!-- MANAGE RESOURCES PAGE -->
+    <section id="manage" class="page" hidden>
+        <h2>Manage Resources</h2>
+
+        <form id="bookForm">
+            <label for="bookTitle">Resource Title</label>
+            <input id="bookTitle" type="text"
+                   placeholder="Enter title" required>
+
+            <label for="bookType">Resource Type</label>
+            <input id="bookType" type="text"
+                   placeholder="Book, Journal, Research Paper" required>
+
+            <label for="bookLink">Resource URL</label>
+            <input id="bookLink" type="url"
+                   placeholder="https://example.com/resource" required>
+
+            <button id="saveBookBtn" type="submit">Add Resource</button>
+            <button id="cancelEditBtn" type="button" hidden>
+                Cancel Edit
+            </button>
+        </form>
+
+        <p id="manageMessage" role="status"></p>
+
+        <h3>Existing Resources</h3>
+        <div id="manageList"></div>
+    </section>
+
+    <!-- ADMIN: CREATE MANAGER -->
+    <section id="managers" class="page" hidden>
+        <h2>Create Manager Account</h2>
+
+        <form id="managerForm">
+            <label for="managerName">Name</label>
+            <input id="managerName" type="text" required>
+
+            <label for="managerEmail">Email</label>
+            <input id="managerEmail" type="email" required>
+
+            <label for="managerPass">Password</label>
+            <input id="managerPass" type="password"
+                   minlength="8" required>
+
+            <button type="submit">Create Manager</button>
+        </form>
+
+        <p id="managerMessage" role="status"></p>
+    </section>
+
+    <!-- ADMIN: MANAGE USERS -->
+    <section id="users" class="page" hidden>
+        <h2>Registered Users</h2>
+        <div id="usersList"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>ScholarSphere | Digital Knowledge Platform</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

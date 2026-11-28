@@ -1,0 +1,18 @@
+# Eclipse workspace
+.metadata/
+.settings/
+.project
+.classpath
+
+# VS Code
+.vscode/
+
+# Java build files
+target/
+build/
+
+# Logs
+*.log
+
+# Environment files
+.env

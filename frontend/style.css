@@ -1,0 +1,525 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2456a6;
+    --primary-dark: #183b70;
+    --background: #f3f6fb;
+    --white: #ffffff;
+    --text: #243047;
+    --muted: #64748b;
+    --border: #dce3ed;
+    --success: #15803d;
+    --danger: #dc2626;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.3;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    background: var(--primary);
+    color: var(--white);
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: var(--white);
+    color: var(--primary-dark);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.header p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* =========================
+   SIGN IN / SIGN UP
+========================= */
+
+.auth-container {
+    width: 100%;
+    min-height: 70vh;
+    padding: 40px 20px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 32px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(24, 59, 112, 0.10);
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin: 0 0 8px;
+    font-size: 27px;
+    color: var(--primary-dark);
+}
+
+.auth-card > p {
+    text-align: center;
+    margin: 12px 0;
+}
+
+.auth-card form {
+    margin-top: 24px;
+}
+
+.auth-card label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin: 0 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 86, 166, 0.12);
+}
+
+.auth-card form button {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    font-weight: 600;
+}
+
+#loginMessage,
+#signupMessage {
+    overflow-wrap: anywhere;
+    color: var(--danger);
+    font-size: 14px;
+}
+
+/* =========================
+   DASHBOARD CONTAINER
+========================= */
+
+#app {
+    width: 100%;
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 24px;
+}
+
+/* =========================
+   WELCOME SECTION
+========================= */
+
+.welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.welcome h2 {
+    margin: 0;
+    color: var(--primary-dark);
+}
+
+.welcome p {
+    margin: 5px 0 0;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.navigation button {
+    flex: 0 0 auto;
+}
+
+/* =========================
+   DASHBOARD PAGES
+========================= */
+
+.page {
+    padding: 28px;
+    margin-bottom: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.page h2 {
+    color: var(--primary-dark);
+    margin-top: 0;
+}
+
+.page h3 {
+    margin-top: 24px;
+}
+
+/* =========================
+   STATISTICS CARDS
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    padding: 25px;
+    text-align: center;
+    background: #edf4ff;
+    border: 1px solid #d7e5fb;
+    border-radius: 12px;
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 32px;
+    color: var(--primary);
+}
+
+.stat-card p {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.page form {
+    max-width: 650px;
+    margin: 20px 0;
+}
+
+.page label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 600;
+}
+
+.page input,
+.page textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    outline: none;
+}
+
+.page input:focus,
+.page textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(36, 86, 166, 0.10);
+}
+
+.page textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Search field */
+
+#search {
+    max-width: 600px;
+    margin: 10px 0 20px;
+}
+
+/* =========================
+   RESOURCE GRID
+========================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.book {
+    min-width: 0;
+    padding: 22px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.book h3 {
+    margin: 12px 0;
+    color: var(--primary-dark);
+    overflow-wrap: anywhere;
+}
+
+.book p {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.type,
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #e5efff;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bookActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.bookActions button {
+    flex: 1 1 auto;
+}
+
+/* =========================
+   REQUEST AND USER CARDS
+========================= */
+
+.request {
+    padding: 18px;
+    margin: 14px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.request strong {
+    color: var(--primary-dark);
+}
+
+.request p {
+    margin: 10px 0;
+}
+
+.request small {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+.request button {
+    margin: 6px 6px 0 0;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* =========================
+   STATUS MESSAGES
+========================= */
+
+#manageMessage,
+#managerMessage,
+#booksMessage {
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+}
+
+#managerMessage {
+    color: var(--success);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 24px 15px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--white);
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    margin: 0;
+}
+
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #app {
+        padding: 0 18px;
+    }
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 18px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .auth-container {
+        min-height: auto;
+        padding: 30px 16px;
+    }
+
+    .auth-card {
+        padding: 24px 20px;
+    }
+
+    #app {
+        margin: 18px auto;
+        padding: 0 12px;
+    }
+
+    .welcome {
+        padding: 18px;
+    }
+
+    .navigation {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .navigation button {
+        flex: 1 1 130px;
+    }
+
+    .page {
+        padding: 20px 16px;
+    }
+
+    .stats,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bookActions {
+        flex-direction: column;
+    }
+
+    .bookActions button {
+        width: 100%;
+    }
+}
