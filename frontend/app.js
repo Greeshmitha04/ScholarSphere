@@ -1,5 +1,8 @@
 
-const API = "http://localhost:8085";
+// Opened from disk or Live Server: call the gateway directly. When deployed: same origin via nginx.
+const API = location.protocol === "file:" || ["5500", "3000"].includes(location.port)
+    ? "http://localhost:8085"
+    : "";
 
 let token = sessionStorage.getItem("ss_token") || "";
 let currentUser = null;
